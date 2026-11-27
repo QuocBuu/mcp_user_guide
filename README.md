@@ -2,7 +2,7 @@
 
 An English, illustrated guide to installing and using NEON MCP with NEON-MDF on Ubuntu 22.04, including a complete first-project tutorial.
 
-**[Open the guide](index.html)** — download or clone this repository and open `index.html` in a browser. The guide is self-contained and works offline; the links to external projects require an internet connection. GitHub displays HTML source rather than a rendered page, so use the browser locally or enable GitHub Pages for this repository.
+**[Read the published guide](https://quocbuu.github.io/mcp_user_guide/)** or download/clone this repository and open [index.html](index.html) in a browser. The guide is self-contained and works offline; links to external projects require an internet connection.
 
 The guide is based on NEON MCP **0.3.0** (source commit `923663b`) and NEON-MDF **1.0.0**. It covers installation, client configuration, discovery, projects, builds, programming, debugging and troubleshooting. Numbered red and yellow boxes explain important precautions.
 
