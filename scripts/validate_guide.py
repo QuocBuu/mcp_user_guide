@@ -1,6 +1,8 @@
 """Check local navigation, image references, accessibility labels and animated assets."""
 from __future__ import annotations
 
+import json
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -15,9 +17,17 @@ class GuideParser(HTMLParser):
         self.references: list[str] = []
         self.errors: list[str] = []
         self.images = 0
+        self.code_language: str | None = None
+        self.code_parts: list[str] = []
+        self.in_code = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if tag == "pre":
+            self.code_language = attributes.get("data-lang")
+            self.code_parts = []
+        if tag == "code" and self.code_language is not None:
+            self.in_code = True
         element_id = attributes.get("id")
         if element_id:
             if element_id in self.ids:
@@ -31,6 +41,27 @@ class GuideParser(HTMLParser):
             value = attributes.get(name)
             if value:
                 self.references.append(value)
+
+    def handle_data(self, data: str) -> None:
+        if self.in_code:
+            self.code_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "code" and self.in_code:
+            self.in_code = False
+        if tag != "pre" or self.code_language is None:
+            return
+        source = "".join(self.code_parts)
+        if self.code_language == "bash":
+            result = subprocess.run(["bash", "-n"], input=source, capture_output=True, text=True, check=False)
+            if result.returncode:
+                self.errors.append(f"Invalid Bash example: {result.stderr.strip()}")
+        elif self.code_language == "json":
+            try:
+                json.loads(source)
+            except json.JSONDecodeError as exc:
+                self.errors.append(f"Invalid JSON example: {exc}")
+        self.code_language = None
 
     def check_references(self) -> None:
         for reference in self.references:

@@ -38,7 +38,7 @@ def main() -> None:
     parser.add_argument("arguments", nargs="?", default="{}", help="JSON object of tool arguments")
     parser.add_argument("--server", default=os.environ.get("NEON_MCP_BIN", "neon-mcp"))
     parser.add_argument("--sdk", default=os.environ.get("NEON_MCP_SDK_PATH"), required=not os.environ.get("NEON_MCP_SDK_PATH"))
-    parser.add_argument("--workspace", default=os.getcwd())
+    parser.add_argument("--workspace", default=os.environ.get("NEON_MCP_WORKSPACE", os.getcwd()))
     parser.add_argument("--fields", help="Comma-separated response fields to display")
     parser.add_argument("--checks", action="store_true", help="Show a short selection of environment checks")
     parser.add_argument("--names", action="store_true", help="Show only example names and paths")

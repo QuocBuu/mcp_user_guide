@@ -61,6 +61,13 @@ def record(name: str, command: str, temporary: Path) -> None:
     if finished is None:
         raise RuntimeError(f"Command {command!r} did not finish in time")
     destination = GUIDE / "images" / f"{name}.gif"
+    # Remove the initial window-startup pause so the prompt is visible immediately.
+    def prompt_visible(frame: Image.Image) -> bool:
+        row = frame.convert("RGB").crop((0, 26, 400, 46))
+        return sum(1 for r, g, b in row.getdata() if r > 180 and g > 180 and b > 180) > 300
+
+    first = next((i for i, frame in enumerate(frames) if prompt_visible(frame)), 0)
+    frames = frames[first:]
     frames[0].save(destination, save_all=True, append_images=frames[1:], duration=160, loop=0, optimize=True)
     if name in {"06-create", "07-build"}:
         frames[-1].convert("RGB").save(GUIDE / "images" / f"{name}.png")

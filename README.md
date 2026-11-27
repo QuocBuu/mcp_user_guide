@@ -9,9 +9,11 @@ The guide is based on NEON MCP **0.3.0** (source commit `923663b`) and NEON-MDF 
 ## Files
 
 - `index.html` — complete guide and table of contents.
-- `images/` — animated and still GNOME Terminal captures from Ubuntu 22.04.5 LTS. The commands are really run; typing is paced for the recording. Results depend on the host and SDK. No physical board was used for the captures.
+- `images/` — animated and still GNOME Terminal captures from Ubuntu 22.04.5 LTS. The clone demos type and execute commands in a real interactive shell; other demos run real commands with paced typing for the recording. Results depend on the host and SDK. No physical board was used for the captures.
 - `scripts/mcp_call.py` — small stdio MCP client used to run the documented terminal examples; it prints selected result fields where requested.
 - `scripts/animate_terminal.py` and `scripts/capture_animations.py` — animation capture helpers. Capturing again requires GNOME Terminal, Xvfb, D-Bus, ImageMagick, Pillow, and an installed NEON MCP Python environment.
+- `scripts/record_terminal.py` records real interactive clone commands in an isolated temporary workspace; `scripts/crop_animations.py` removes unused screen space.
+- `AGENTS.md` — writing, command formatting, GIF and verification requirements for future guide changes.
 - `.github/workflows/pages.yml` — checks local links and assets on pushes and pull requests, then publishes `main` to GitHub Pages.
 
 The captures represent real commands and tool results, but are not recordings of an AI client. Your AI client may present the same results differently. The project demonstration was built with an Arm toolchain and newer CMake on PATH; the default-path environment recording shows the missing prerequisites before that adjustment.
@@ -23,7 +25,7 @@ Create an empty repository on your Git hosting service, then run these commands 
 ```sh
 cd /path/to/neon-mcp-user-guide
 git init -b main
-git add README.md index.html images scripts .github
+git add README.md index.html images scripts .github AGENTS.md
 git commit -m "Add NEON MCP user guide"
 git remote add origin https://github.com/YOUR_USER/YOUR_REPOSITORY.git
 git push -u origin main

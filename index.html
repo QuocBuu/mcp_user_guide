@@ -3,298 +3,290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical, animated guide to installing and using NEON MCP.">
   <title>NEON MCP User Guide</title>
   <style>
-    :root { color-scheme: light; --ink: #404040; --muted: #777; --blue: #2980b9; --line: #e1e4e5; }
+    :root { color-scheme: light; --blue: #2980b9; --ink: #343131; --line: #e1e4e5; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Lato, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #edf0f2; line-height: 1.6; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #edf0f2; color: #404040; font: 16px/1.6 Lato, "Helvetica Neue", Arial, sans-serif; }
     .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1500px; margin: auto; }
-    nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 0 0 28px; background: #343131; }
-    .nav-brand { background: #2980b9; color: white; padding: 25px 22px 21px; }
-    nav strong { display: block; font-size: 1.15rem; margin-bottom: 5px; }
-    .nav-version { color: #d7e9f5; font-size: .83rem; }
-    .nav-filter { width: 100%; margin-top: 15px; padding: 9px 12px; border: 0; border-radius: 20px; font: inherit; font-size: .86rem; }
-    .nav-group { padding: 22px 22px 5px; color: #55b2e8; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-    nav a { display: block; padding: 7px 22px; color: #d9d9d9; text-decoration: none; font-size: .9rem; }
-    nav a[hidden] { display: none; }
-    nav a:hover, nav a:focus { color: white; background: #4e4a4a; }
-    main { min-width: 0; width: 100%; max-width: 940px; min-height: 100vh; padding: 38px 52px 90px; background: #fcfcfc; }
-    .breadcrumbs { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 30px; color: #777; font-size: .88rem; }
-    .eyebrow { color: var(--blue); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; font-size: .76rem; }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; color: #343131; }
-    h1 { font-size: clamp(2rem, 4vw, 2.7rem); margin: 12px 0; }
-    h2 { font-size: 1.8rem; margin: 0 0 22px; }
-    h3 { font-size: 1.22rem; margin-top: 30px; }
-    p, li { max-width: 76ch; }
-    a { color: #075f9c; }
-    .lead { color: #41566a; font-size: 1.14rem; max-width: 68ch; }
-    .meta { color: var(--muted); font-size: .9rem; }
-    section { border-top: 1px solid var(--line); padding-top: 46px; margin-top: 52px; scroll-margin-top: 22px; }
-    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; background: #eff4f7; padding: .12em .3em; border-radius: 4px; overflow-wrap: anywhere; }
-    pre { background: #f3f6f6; color: #303d45; border: 1px solid #e1e4e5; padding: 14px 16px; border-radius: 0; overflow-x: auto; line-height: 1.55; }
-    pre code { background: none; padding: 0; color: inherit; white-space: pre; overflow-wrap: normal; }
-    figure { margin: 27px 0; }
-    figure img { display: block; width: 100%; max-width: 920px; height: auto; border: 1px solid #b9c7d3; border-radius: 5px; }
-    figcaption { color: #526274; font-size: .9rem; margin-top: 9px; }
-    .notice { border: 2px solid; border-radius: 8px; padding: 15px 19px; margin: 24px 0; }
-    .notice p { margin: 5px 0 0; }
-    .warning { border-color: #cd8a00; background: #fff9e8; color: #553900; }
-    .danger { border-color: #c52f3c; background: #fff1f2; color: #771b24; }
-    .notice strong { display: block; }
-    table { border-collapse: collapse; width: 100%; font-size: .94rem; }
-    th, td { border: 1px solid var(--line); text-align: left; vertical-align: top; padding: 10px; }
-    th { background: #f2f6f9; }
-    .scroll { overflow-x: auto; }
-    .footer { margin-top: 55px; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 850px) { .layout { display: block; } nav { position: static; height: auto; border: 0; border-bottom: 1px solid var(--line); } main { padding: 32px 22px 65px; } }
-    @media print { body { background: white; } .layout { display: block; } nav { position: static; height: auto; border: 0; } main { padding: 0; max-width: none; } pre, figure, .notice { break-inside: avoid; } a { color: inherit; } }
+    nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #343131; }
+    .brand { background: var(--blue); color: white; padding: 28px 24px 24px; }
+    .brand strong { display: block; font-size: 1.15rem; }
+    .brand span { font-size: .86rem; color: #d8ebf7; }
+    .nav-group { color: #55b2e8; padding: 24px 24px 6px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    nav a { display: block; color: #ddd; padding: 7px 24px; font-size: .92rem; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { background: #4d4949; color: white; }
+    main { min-width: 0; width: 100%; max-width: 940px; padding: 36px 54px 90px; background: #fcfcfc; }
+    .breadcrumbs { color: #777; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 26px; font-size: .87rem; }
+    a { color: #176fa6; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.24; }
+    h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 12px 0; }
+    h2 { font-size: 1.85rem; margin: 0 0 14px; }
+    h3 { font-size: 1.14rem; margin: 30px 0 10px; }
+    p { margin: 10px 0 15px; }
+    .eyebrow { color: var(--blue); font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .intro { color: #52616b; font-size: 1.08rem; }
+    .quick-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 24px; }
+    .quick-links a { padding: 7px 12px; border: 1px solid #bdd5e5; background: #f2f8fc; text-decoration: none; font-size: .9rem; }
+    section { border-top: 1px solid var(--line); padding-top: 38px; margin-top: 44px; scroll-margin-top: 20px; }
+    .step { display: inline-grid; place-items: center; width: 25px; height: 25px; margin-right: 8px; border-radius: 50%; background: #e8f3f9; color: #176fa6; font: 700 .82rem Arial, sans-serif; vertical-align: 2px; }
+    code { font-family: "Ubuntu Mono", Consolas, monospace; font-size: .93em; background: #eef2f3; padding: .12em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+    pre { position: relative; margin: 10px 0 18px; padding: 46px 18px 16px; overflow-x: auto; border-radius: 6px; background: #202a35; color: #e8eff5; line-height: 1.5; font-size: .93rem; }
+    pre code { display: block; background: none; padding: 0; white-space: pre; overflow-wrap: normal; color: inherit; }
+    .code-label { position: absolute; top: 10px; left: 16px; color: #91a9b9; font: 700 .68rem/1.6 Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+    .copy { position: absolute; top: 7px; right: 9px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid #536676; border-radius: 4px; background: #2f3d4a; color: #e6f1f8; font: 600 .72rem Arial, sans-serif; cursor: pointer; }
+    .copy:hover, .copy:focus-visible { background: #405566; outline-color: #8ac6e8; }
+    .copy svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    .tok-command { color: #7dd3fc; } .tok-string { color: #b5e6a2; } .tok-flag { color: #f9d580; } .tok-var { color: #d6baff; } .tok-comment { color: #94a9a2; }
+    figure { margin: 22px 0 28px; }
+    .demo { border: 1px solid #b8c7d2; border-radius: 6px; overflow: hidden; background: #2d0922; }
+    .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #e8eef1; color: #3b5868; font-size: .75rem; font-weight: 700; }
+    .live { color: #116a48; letter-spacing: .06em; text-transform: uppercase; }
+    .live::before { content: "●"; color: #16a36a; margin-right: 6px; }
+    .demo img { display: block; width: 100%; height: auto; }
+    .replay { border: 1px solid #a7bac5; border-radius: 4px; background: white; color: #31566d; padding: 4px 8px; font: inherit; cursor: pointer; }
+    figcaption { margin-top: 8px; color: #62727d; font-size: .84rem; }
+    .notice { border: 2px solid; padding: 12px 16px; margin: 20px 0; border-radius: 5px; }
+    .notice strong { display: block; } .notice p { margin: 4px 0 0; }
+    .warning { border-color: #ce9008; background: #fff9e8; color: #614500; }
+    .danger { border-color: #c93943; background: #fff1f2; color: #7b2029; }
+    details { margin: 14px 0; border: 1px solid var(--line); padding: 10px 14px; background: white; }
+    summary { cursor: pointer; font-weight: 700; color: #2b5872; }
+    ol { padding-left: 24px; } li { margin: 6px 0; }
+    .footer { margin-top: 50px; color: #77858c; font-size: .84rem; }
+    @media (max-width: 800px) { .layout { display: block; } nav { position: static; height: auto; padding-bottom: 14px; } .nav-group { padding-top: 13px; } main { padding: 28px 22px 65px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { body, main { background: white; } .layout { display: block; } nav { position: static; height: auto; } main { max-width: none; padding: 0; } pre, figure, .notice { break-inside: avoid; } }
   </style>
 </head>
 <body>
 <div class="layout">
-  <nav aria-label="Table of contents">
-    <div class="nav-brand"><strong>⌂ &nbsp;NEON MCP Documentation</strong><span class="nav-version">User guide · v0.3.0</span><input class="nav-filter" type="search" placeholder="Filter sections" aria-label="Filter navigation sections"></div>
-    <div class="nav-group">Introduction</div>
+  <nav aria-label="Guide navigation">
+    <div class="brand"><strong>⌂ &nbsp;NEON MCP Documentation</strong><span>User guide · v0.3.0</span></div>
+    <div class="nav-group">Start here</div>
     <a href="#start">Overview</a>
-    <div class="nav-group">Getting started</div>
-    <a href="#install">Installation</a>
-    <a href="#connect">Connect an AI client</a>
-    <a href="#first-use">First use and research</a>
-    <a href="#getting-started">Your first project</a>
-    <div class="nav-group">User guide</div>
-    <a href="#build">Configuration and builds</a>
-    <a href="#flash">Flash and monitor</a>
-    <a href="#debug">Debug and analyze</a>
-    <div class="nav-group">Resources</div>
+    <a href="#install">1. Installation</a>
+    <a href="#connect">2. Connect your AI client</a>
+    <a href="#getting-started">3. Your first project</a>
+    <div class="nav-group">Use NEON MCP</div>
+    <a href="#research">4. Search the SDK</a>
+    <a href="#flash">5. Flash and monitor</a>
+    <a href="#debug">6. Debug</a>
     <a href="#troubleshoot">Troubleshooting</a>
-    <a href="#reference">Tool reference</a>
+    <a href="https://github.com/QuocBuu/mcp_user_guide">GitHub repository ↗</a>
   </nav>
   <main>
     <div class="breadcrumbs"><a href="#start">NEON MCP</a> &nbsp;›&nbsp; User guide</div>
     <header id="start">
       <div class="eyebrow">Ubuntu 22.04 · GT32U2086</div>
       <h1>NEON MCP User Guide</h1>
-      <p class="lead">Install the MCP server, connect an AI assistant to the NEON-MDF SDK, and move from research to building, programming, and debugging firmware.</p>
-      <p class="meta">Based on NEON MCP 0.3.0 and NEON-MDF 1.0.0 · Examples use Bash on Ubuntu 22.04 · Last reviewed November 2026</p>
-      <p>NEON MCP is a local server that exposes SDK knowledge, development tools, and optional hardware controls to an MCP-compatible AI client. The AI client chooses the MCP tools; you can ask questions in ordinary English. You still need a local NEON-MDF SDK checkout.</p>
-      <p>The animated terminal captures in this guide show GNOME Terminal on Ubuntu 22.04.5. The typing is paced for readability; each displayed command is actually executed and its real result recorded. A small <a href="https://github.com/QuocBuu/mcp_user_guide/blob/main/scripts/mcp_call.py">stdio client</a> displays selected tool-result fields; it is not an AI client. To run it yourself, clone the <a href="https://github.com/QuocBuu/mcp_user_guide">guide repository</a> and follow its README. Your paths, versions, available tools, and client presentation will vary. Select “View still image” under a figure to stop the animation.</p>
-      <div class="notice danger"><strong>01 · Hardware results are not demonstrated</strong><p>No physical GT32U2086 board was used for the screenshots. UART flashing and debugging remain unverified on physical hardware in the reviewed release. Follow your board documentation and validate on your own setup.</p></div>
+      <p class="intro">Install NEON MCP, create a project, and build your first firmware.</p>
+      <div class="quick-links"><a href="#install">Start installation →</a><a href="#getting-started">Create a project →</a><a href="#debug">Debug →</a></div>
+      <figure>
+        <div class="demo"><div class="demo-head"><span class="live">Real Ubuntu terminal · Clone the SDK</span><button class="replay" type="button" data-image="demo-preview">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/10-clone-sdk.png"><img id="demo-preview" src="images/10-clone-sdk.gif" alt="Real terminal animation cloning the NEON-MDF SDK"></picture></div>
+        <figcaption>Real command and output in a temporary folder. <a href="images/10-clone-sdk.png">View still image</a>.</figcaption>
+      </figure>
+      <div class="notice danger"><strong>01 · Hardware</strong><p>Flash and debug have not been verified on a physical board in this guide.</p></div>
     </header>
 
     <section id="install">
-      <div class="eyebrow">Chapter 01</div><h2>Install the SDK and server</h2>
-      <p>These steps install from source on Ubuntu 22.04. You need Git, Python 3.10 or later, internet access, and an MCP-compatible client. Building firmware additionally needs Arm GNU tools with newlib, CMake 3.25 or later, and Ninja.</p>
-      <h3>1. Install base packages</h3>
-      <pre><code>sudo apt update
-sudo apt install git python3 python3-venv python3-pip ninja-build \
-  gcc-arm-none-eabi libnewlib-arm-none-eabi</code></pre>
-      <p>Install CMake 3.25 or later using the <a href="https://github.com/ftel-cdc/neon_mdf/blob/v1.0.0/guide/Setup.md">SDK setup guide</a>, then check <code>cmake --version</code>. The version supplied by Ubuntu 22.04 may be too old. For debug, install an Arm-capable GDB and use a board-verified GDB server or OpenOCD configuration.</p>
-      <div class="notice warning"><strong>02 · Check the actual tools on the client's PATH</strong><p>Installing a compiler or newer CMake is not enough if the AI client starts with a different PATH. Run <code>dev_check_environment</code> through the connected server and correct every required failed check before building.</p></div>
-      <h3>2. Clone both projects</h3>
-      <pre><code>mkdir -p "$HOME/neon-work"
-cd "$HOME/neon-work"
-git clone --branch v1.0.0 https://github.com/ftel-cdc/neon_mdf.git
-git clone https://github.com/QuocBuu/cdc_mcp.git
-mkdir -p "$HOME/neon-projects"</code></pre>
-      <p>The commands below assume <code>~/neon-work/neon_mdf</code> is the SDK and <code>~/neon-work/cdc_mcp</code> is the server checkout. This guide documents the source version reviewed above; a newer checkout may behave differently.</p>
-      <h3>3. Create the Python environment</h3>
-      <pre><code>cd "$HOME/neon-work/cdc_mcp"
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m pip install -r "$HOME/neon-work/neon_mdf/neon-mdf/tools/requirements.txt"
-.venv/bin/neon-mcp --version</code></pre>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/01-version.png"><img src="images/01-version.gif" alt="Animated terminal command checking the NEON MCP version"></picture><figcaption>Figure 1. The installed server reports version 0.3.0 on the captured host. <a href="images/01-version.png">View still image</a>.</figcaption></figure>
-      <p>The SDK Python requirements are installed into the same environment so the SDK tools can use them. If your project uses a different interpreter, pass its absolute path with <code>--sdk-python</code>.</p>
-      <div class="notice warning"><strong>03 · Do not treat an MCP server as a shell</strong><p>Running <code>neon-mcp --sdk ...</code> directly starts a stdio protocol server and waits for an MCP client. A blank terminal is not a normal interactive prompt. Stop it with Ctrl+C, then configure your client as shown next.</p></div>
+      <div class="eyebrow">Step 01</div><h2>Installation</h2>
+      <p>Run these commands in an Ubuntu 22.04 terminal, in order.</p>
+      <h3><span class="step">1</span>Install system packages</h3>
+      <pre data-lang="bash"><code>sudo apt update</code></pre>
+      <pre data-lang="bash"><code>sudo apt install -y git python3 python3-venv python3-pip \
+  ninja-build gcc-arm-none-eabi libnewlib-arm-none-eabi</code></pre>
+      <h3><span class="step">2</span>Clone the SDK and MCP server</h3>
+      <pre data-lang="bash"><code>cd "$HOME"</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Real terminal · Go to home</span><button class="replay" type="button" data-image="demo-home">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/12-home.png"><img id="demo-home" src="images/12-home.gif" alt="Terminal animation entering the home directory" loading="lazy"></picture></div><figcaption>Go to your home directory. <a href="images/12-home.png">Still image</a>.</figcaption></figure>
+      <pre data-lang="bash"><code>mkdir -p neon-work neon-projects</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Real terminal · Create folders</span><button class="replay" type="button" data-image="demo-mkdir">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/08-mkdir.png"><img id="demo-mkdir" src="images/08-mkdir.gif" alt="Terminal animation creating the workspace folders" loading="lazy"></picture></div><figcaption>Demo uses an isolated temporary directory. <a href="images/08-mkdir.png">Still image</a>.</figcaption></figure>
+      <pre data-lang="bash"><code>cd neon-work</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Real terminal · Enter the workspace</span><button class="replay" type="button" data-image="demo-cd">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/09-cd.png"><img id="demo-cd" src="images/09-cd.gif" alt="Terminal animation entering neon-work" loading="lazy"></picture></div><figcaption>Enter the directory created above. <a href="images/09-cd.png">Still image</a>.</figcaption></figure>
+      <pre data-lang="bash"><code>git -c advice.detachedHead=false clone --branch v1.0.0 \
+  https://github.com/ftel-cdc/neon_mdf.git</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Real terminal · Clone the SDK</span><button class="replay" type="button" data-image="demo-clone-sdk">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/10-clone-sdk.png"><img id="demo-clone-sdk" src="images/10-clone-sdk.gif" alt="Terminal animation cloning the NEON-MDF SDK" loading="lazy"></picture></div><figcaption>Actual clone of NEON-MDF v1.0.0. <a href="images/10-clone-sdk.png">Still image</a>.</figcaption></figure>
+      <pre data-lang="bash"><code>git clone https://github.com/QuocBuu/cdc_mcp.git</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Real terminal · Clone MCP</span><button class="replay" type="button" data-image="demo-clone-mcp">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/11-clone-mcp.png"><img id="demo-clone-mcp" src="images/11-clone-mcp.gif" alt="Terminal animation cloning the MCP server" loading="lazy"></picture></div><figcaption>Actual clone of the MCP server. <a href="images/11-clone-mcp.png">Still image</a>.</figcaption></figure>
+      <h3><span class="step">3</span>Install NEON MCP</h3>
+      <pre data-lang="bash"><code>cd "$HOME/neon-work/cdc_mcp"</code></pre>
+      <pre data-lang="bash"><code>python3 -m venv .venv</code></pre>
+      <pre data-lang="bash"><code>.venv/bin/python -m pip install --upgrade pip</code></pre>
+      <pre data-lang="bash"><code>.venv/bin/python -m pip install -e . "cmake&gt;=3.25,&lt;4"</code></pre>
+      <pre data-lang="bash"><code>.venv/bin/python -m pip install -r \
+  "$HOME/neon-work/neon_mdf/neon-mdf/tools/requirements.txt"</code></pre>
+      <pre data-lang="bash"><code>.venv/bin/neon-mcp --version</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Check version</span><button class="replay" type="button" data-image="demo-version">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/01-version.png"><img id="demo-version" src="images/01-version.gif" alt="Terminal animation checking the server version" loading="lazy"></picture></div><figcaption>Actual version output. <a href="images/01-version.png">Still image</a>.</figcaption></figure>
+      <div class="notice warning"><strong>02 · Build tools</strong><p>CMake 3.25+, Ninja and Arm GCC with newlib must be on the MCP server's PATH. The client setup below includes the virtual environment's CMake.</p></div>
     </section>
 
     <section id="connect">
-      <div class="eyebrow">Chapter 02</div><h2>Connect your AI client</h2>
-      <p>Choose one of the client configurations below. Replace <code>/home/YOUR_USER</code> with your actual absolute home directory; do not leave the placeholder or use <code>~</code> inside JSON. Restart or reload the client after editing. Merge the server entry into existing configuration rather than replacing other servers.</p>
-      <h3>Claude Code or Cursor</h3>
-      <p>For Claude Code, place the following in your project's <code>.mcp.json</code>. For Cursor, use the same JSON structure in <code>.cursor/mcp.json</code> in the project or <code>~/.cursor/mcp.json</code> for the user.</p>
-      <pre><code>{
-  "mcpServers": {
-    "neon-mcp": {
-      "command": "/home/YOUR_USER/neon-work/cdc_mcp/.venv/bin/neon-mcp",
-      "args": ["--sdk", "/home/YOUR_USER/neon-work/neon_mdf",
-               "--workspace", "/home/YOUR_USER/neon-projects"]
-    }
-  }
-}</code></pre>
-      <p>Alternatively, register a stdio server with Claude Code from a shell:</p>
-      <pre><code>claude mcp add --scope user neon-mcp -- \
-  "$HOME/neon-work/cdc_mcp/.venv/bin/neon-mcp" \
-  --sdk "$HOME/neon-work/neon_mdf" --workspace "$HOME/neon-projects"
-claude mcp list</code></pre>
+      <div class="eyebrow">Step 02</div><h2>Connect your AI client</h2>
+      <p>Choose one client. Restart it after setup.</p>
       <h3>VS Code</h3>
-      <p>In your project, add the following to <code>.vscode/mcp.json</code>. Open Copilot Chat in agent mode and start or approve the server when prompted.</p>
-      <pre><code>{
+      <p>Create <code>.vscode/mcp.json</code> in your project. Replace <code>YOUR_USER</code> with your Linux username.</p>
+      <pre data-lang="json"><code>{
   "servers": {
     "neon-mcp": {
       "type": "stdio",
       "command": "/home/YOUR_USER/neon-work/cdc_mcp/.venv/bin/neon-mcp",
       "args": ["--sdk", "/home/YOUR_USER/neon-work/neon_mdf",
-               "--workspace", "/home/YOUR_USER/neon-projects"]
+               "--workspace", "/home/YOUR_USER/neon-projects"],
+      "env": {"PATH": "/home/YOUR_USER/neon-work/cdc_mcp/.venv/bin:/usr/local/bin:/usr/bin:/bin"}
     }
   }
 }</code></pre>
-      <h3>Codex</h3>
-      <pre><code>codex mcp add neon-mcp -- \
+      <p>Open Copilot Chat in agent mode and start the server.</p>
+      <details><summary>Claude Code</summary>
+        <p>Run in a terminal. Start Claude Code from a shell where the build tools are on PATH.</p>
+        <pre data-lang="bash"><code>export PATH="$HOME/neon-work/cdc_mcp/.venv/bin:$PATH"</code></pre>
+        <pre data-lang="bash"><code>claude mcp add --scope user neon-mcp -- \
   "$HOME/neon-work/cdc_mcp/.venv/bin/neon-mcp" \
-  --sdk "$HOME/neon-work/neon_mdf" --workspace "$HOME/neon-projects"
-codex mcp list</code></pre>
-      <p>For other clients, use their stdio MCP configuration with the same executable and arguments. The project's <a href="https://quocbuu.github.io/cdc_mcp/">install page</a> includes additional client examples.</p>
-      <div class="notice danger"><strong>04 · Workspace and trust</strong><p>The SDK checkout is also included in allowed paths. Write operations can create projects, change configuration, and run CMake builds; CMake executes project code with your user permissions. Use trusted projects and SDKs. Path checks are not an operating-system sandbox, and indirect paths and symlinks require care.</p></div>
-      <div class="notice warning"><strong>05 · Choose permissions deliberately</strong><p>Hardware access is disabled by default. Add <code>--read-only</code> to forbid the server's project, configuration, and build writes. Add <code>--allow-hardware</code> only when needed. Read-only mode does not by itself disable hardware if that separate flag is enabled.</p></div>
-    </section>
-
-    <section id="first-use">
-      <div class="eyebrow">Chapter 03</div><h2>First use and SDK research</h2>
-      <h3>1. Confirm the session</h3>
-      <p>Ask your AI client:</p><pre><code>Use NEON MCP to show the current session, SDK version, permissions,
-available targets, and knowledge-pack status.</code></pre>
-      <p>The client can call <code>session_get_context</code>. Check the SDK root, workspace roots, permissions, target list, and pack status in the full result.</p>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/02-session.png"><img src="images/02-session.gif" alt="Animated terminal call displaying selected session_get_context fields"></picture><figcaption>Figure 2. A real session result, filtered to SDK version, permissions and targets; hardware is disabled. <a href="images/02-session.png">View still image</a>, which also includes the pack status.</figcaption></figure>
-      <h3>2. Check the build environment</h3>
-      <pre><code>Use dev_check_environment and explain any required checks that fail.</code></pre>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/03-environment.png"><img src="images/03-environment.gif" alt="Animated terminal call displaying selected environment checks"></picture><figcaption>Figure 3. On the default PATH, the captured host is not ready to build: the Arm compiler is not found and CMake is too old. <a href="images/03-environment.png">View still image</a>.</figcaption></figure>
-      <h3>3. Ask about the chip and SDK</h3>
-      <pre><code>Show the GT32U2086 memory map and important firmware rules.
-Find SPI examples and show their source locations.
-Explain neon_uart_transmit and cite the SDK file and line.
-What Kconfig options, includes, and clock setup does SPI need?</code></pre>
-      <p>Useful tools include <code>knowledge_get_device</code>, <code>knowledge_search</code>, <code>sdk_find_examples</code>, <code>sdk_search_api</code>, <code>sdk_read_source</code>, and <code>sdk_resolve_dependencies</code>. Ask the agent to cite the returned file and line, and inspect the source when behavior matters.</p>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/04-examples.png"><img src="images/04-examples.gif" alt="Animated terminal search for SPI SDK examples"></picture><figcaption>Figure 4. An actual search for SPI examples, filtered to names and paths. <a href="images/04-examples.png">View still image</a>.</figcaption></figure>
-      <div class="notice warning"><strong>06 · SDK-specific hardware rules</strong><p>For GT32U2086, check the returned device rules before writing firmware: the documented SRAM access restriction requires aligned 32-bit word access, timeout poll counts are not milliseconds, interrupts may need explicit enabling after BootROM startup, and the configured clock must match the board.</p></div>
+  --sdk "$HOME/neon-work/neon_mdf" \
+  --workspace "$HOME/neon-projects"</code></pre>
+        <pre data-lang="bash"><code>claude mcp list</code></pre>
+      </details>
+      <details><summary>Codex</summary>
+        <p>Run in a terminal. Start Codex from a shell where the build tools are on PATH.</p>
+        <pre data-lang="bash"><code>export PATH="$HOME/neon-work/cdc_mcp/.venv/bin:$PATH"</code></pre>
+        <pre data-lang="bash"><code>codex mcp add neon-mcp -- \
+  "$HOME/neon-work/cdc_mcp/.venv/bin/neon-mcp" \
+  --sdk "$HOME/neon-work/neon_mdf" \
+  --workspace "$HOME/neon-projects"</code></pre>
+        <pre data-lang="bash"><code>codex mcp list</code></pre>
+      </details>
+      <details><summary>Cursor</summary><p>Use the server entry in <code>.cursor/mcp.json</code>, with <code>mcpServers</code> in place of <code>servers</code>; omit <code>type</code>. Use the same absolute paths and <code>env</code> as above.</p></details>
+      <h3>Check the connection</h3>
+      <pre data-lang="prompt"><code>Use NEON MCP to show the current session and available targets.</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Session</span><button class="replay" type="button" data-image="demo-session">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/02-session.png"><img id="demo-session" src="images/02-session.gif" alt="Terminal animation showing MCP session details" loading="lazy"></picture></div><figcaption>Actual MCP output, shown through the guide's <a href="https://github.com/QuocBuu/mcp_user_guide#reproduce-a-terminal-tool-call">terminal helper</a>. <a href="images/02-session.png">Still image</a>.</figcaption></figure>
+      <div class="notice warning"><strong>03 · Permissions</strong><p>Hardware access is off by default. Add <code>--allow-hardware</code> only when needed. Use trusted SDKs and projects; CMake can run project code.</p></div>
     </section>
 
     <section id="getting-started">
-      <div class="eyebrow">Getting started · Tutorial</div><h2>Create your first project</h2>
-      <p>This tutorial creates <code>HelloNeon</code> from the bare-metal template, examines its source, builds a normal-profile image, and checks the result. It requires a connected MCP client, a writable workspace, and a passing environment check. No board is required.</p>
-      <h3>Step 1: Prepare the workspace</h3>
-      <p>In your Ubuntu terminal, create the parent directory if you did not do so during installation:</p>
-      <pre><code>mkdir -p "$HOME/neon-projects"</code></pre>
-      <p>Make sure your client starts the server with <code>--workspace /home/YOUR_USER/neon-projects</code>; reload the client if you change its configuration. Ask the client to run <code>dev_check_environment</code>. Every required check must pass before building.</p>
-      <h3>Step 2: Create the application</h3>
-      <p>Replace <code>YOUR_USER</code> and send this request to your AI client:</p>
-      <pre><code>Create a bare-metal project named HelloNeon in
-/home/YOUR_USER/neon-projects using dev_create_project.
-Show me the created files and the absolute project path.</code></pre>
-      <p>The tool call is <code>dev_create_project(name="HelloNeon", parent_dir="/home/YOUR_USER/neon-projects", template="baremetal")</code>. The parent must exist and the destination must not already exist. The generated project includes <code>Src/main.c</code>, <code>CMakeLists.txt</code>, <code>CMakePresets.json</code>, and <code>Kconfig</code>.</p>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/06-create.png"><img src="images/06-create.gif" alt="Animated terminal call that creates a HelloNeon project"></picture><figcaption>Figure 5. A real <code>dev_create_project</code> call creates the project in an isolated temporary workspace. Your absolute paths will differ. <a href="images/06-create.png">View still image</a>.</figcaption></figure>
-      <h3>Step 3: Inspect the code</h3>
-      <p>Ask the client to open <code>Src/main.c</code> and explain the generated loop. In this SDK release the template prints the project name and uses an uncalibrated busy delay:</p>
-      <pre><code>for (;;) {
-    printf("HelloNeon is running\n");
-    templates_delay_busy(2000000U);
-}</code></pre>
-      <p>Use this generated program as your starting point. A serial console and board-specific initialization must be configured correctly before expecting visible output on hardware. The busy delay is not a calibrated timer.</p>
-      <h3>Step 4: Build</h3>
-      <pre><code>Build /home/YOUR_USER/neon-projects/HelloNeon using dev_build.
-Show the build status, diagnostics, and firmware artifacts.</code></pre>
-      <p>The client calls <code>dev_build(app_dir="/home/YOUR_USER/neon-projects/HelloNeon")</code>. Look for <code>ok: true</code>, the normal profile, and files in <code>build/GT32U2086/</code>, including an ELF, map file, raw binary, and <code>HelloNeon_image.bin</code>. If the build fails, address the reported diagnostics and rebuild.</p>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/07-build.png"><img src="images/07-build.gif" alt="Animated terminal call that builds the HelloNeon project"></picture><figcaption>Figure 6. The same temporary project was built successfully using an Arm toolchain and newer CMake added to PATH. This confirms compilation, not behavior on a board. <a href="images/07-build.png">View still image</a>.</figcaption></figure>
-      <h3>Step 5: Inspect the image</h3>
-      <pre><code>Verify the boot image and summarize the ELF for
-/home/YOUR_USER/neon-projects/HelloNeon. Report any failed checks.</code></pre>
-      <p>The client can call <code>prog_verify_image</code> and <code>analysis_elf_summary</code> with that explicit <code>app_dir</code>. When you are ready for hardware, continue to <a href="#flash">Flash and monitor</a>.</p>
+      <div class="eyebrow">Step 03</div><h2>Create your first project</h2>
+      <p>Send each prompt to your AI client. Replace <code>YOUR_USER</code> with your Linux username.</p>
+      <h3><span class="step">1</span>Check the environment</h3>
+      <pre data-lang="prompt"><code>Use dev_check_environment. Show any required checks that fail.</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Environment</span><button class="replay" type="button" data-image="demo-env">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/03-environment.png"><img id="demo-env" src="images/03-environment.gif" alt="Terminal animation checking build tools" loading="lazy"></picture></div><figcaption>Captured before the toolchain was added to PATH. Fix failed required checks. <a href="images/03-environment.png">Still image</a>.</figcaption></figure>
+      <h3><span class="step">2</span>Create HelloNeon</h3>
+      <pre data-lang="prompt"><code>Create a bare-metal project named HelloNeon in /home/YOUR_USER/neon-projects using dev_create_project.</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Create project</span><button class="replay" type="button" data-image="demo-create">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/06-create.png"><img id="demo-create" src="images/06-create.gif" alt="Terminal animation creating the HelloNeon project" loading="lazy"></picture></div><figcaption>Real project creation in a temporary workspace. <a href="images/06-create.png">Still image</a>.</figcaption></figure>
+      <h3><span class="step">3</span>Build it</h3>
+      <pre data-lang="prompt"><code>Build /home/YOUR_USER/neon-projects/HelloNeon using dev_build. Show the result and artifacts.</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Build project</span><button class="replay" type="button" data-image="demo-build">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/07-build.png"><img id="demo-build" src="images/07-build.gif" alt="Terminal animation building the HelloNeon project" loading="lazy"></picture></div><figcaption>Real build with the Arm toolchain on PATH. Look for <code>ok: true</code> and <code>HelloNeon_image.bin</code>. <a href="images/07-build.png">Still image</a>.</figcaption></figure>
+      <h3><span class="step">4</span>Verify the image</h3>
+      <pre data-lang="prompt"><code>Verify the boot image and summarize the ELF for /home/YOUR_USER/neon-projects/HelloNeon.</code></pre>
+      <div class="notice warning"><strong>04 · Build result</strong><p>A successful build does not prove the firmware works on hardware.</p></div>
     </section>
 
-    <section id="build">
-      <div class="eyebrow">User guide</div><h2>Configuration and builds</h2>
-      <p>For another project, give the agent an explicit project directory. For example:</p>
-      <pre><code>Create a bare-metal project called SensorDemo under /home/YOUR_USER/neon-projects.
-Show me the generated files and set it as the current project.
-Check the SPI configuration and explain which changes are needed.
-Build the project and report errors, memory usage, and output files.</code></pre>
-      <p>A typical sequence is <code>dev_create_project</code>, <code>dev_get_config</code>, optional <code>dev_set_config</code>, and <code>dev_build</code>. To avoid relying on defaults, provide <code>app_dir</code> explicitly on later calls. <code>dev_configure</code> supports the normal and XIP profiles and selected CMake cache variables.</p>
-      <pre><code>dev_create_project(name="SensorDemo", parent_dir="/home/YOUR_USER/neon-projects")
-dev_get_config(app_dir="/home/YOUR_USER/neon-projects/SensorDemo", filter="SPI")
-dev_build(app_dir="/home/YOUR_USER/neon-projects/SensorDemo")</code></pre>
-      <p>These lines show tool names and arguments for the AI client; they are not shell commands. Ask the client to inspect diagnostics and confirm <code>ok</code> before moving on. After a successful build, ask for <code>prog_inspect_image</code>, <code>prog_verify_image</code>, and <code>analysis_elf_summary</code> on the same project.</p>
-      <div class="notice warning"><strong>07 · A successful build is not a hardware test</strong><p>Compilation, linking, image checks, and memory reports do not prove timing, wiring, boot policy, or behavior on your board. The tutorial build used a separate toolchain added to PATH after the default environment check failed.</p></div>
-      <div class="notice warning"><strong>08 · Shared HTTP context</strong><p>If several clients use one HTTP server, this version shares session defaults and debug state between them. Use separate server processes and explicit project, target, and port arguments to avoid operating on another client's context.</p></div>
+    <section id="research">
+      <div class="eyebrow">Step 04</div><h2>Search the SDK</h2>
+      <pre data-lang="prompt"><code>Find SPI examples and explain the required Kconfig options and headers.</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Find examples</span><button class="replay" type="button" data-image="demo-search">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/04-examples.png"><img id="demo-search" src="images/04-examples.gif" alt="Terminal animation finding SPI examples" loading="lazy"></picture></div><figcaption>Real <code>sdk_find_examples</code> output. <a href="images/04-examples.png">Still image</a>.</figcaption></figure>
+      <pre data-lang="prompt"><code>Explain neon_uart_transmit and cite the SDK file and line.</code></pre>
     </section>
 
     <section id="flash">
-      <div class="eyebrow">Chapter 05</div><h2>Flash and monitor the board</h2>
-      <p>UART programming requires a connected board and a server restarted with <code>--allow-hardware</code>. The flash tool builds the project first, so it also requires write permission. Ask the agent to list ports, check the selected project and image, and confirm the exact serial port before proceeding.</p>
-      <div class="notice danger"><strong>09 · Flashing changes the device</strong><p>Programming overwrites firmware in internal Flash. Verify the board, port, image, power, TX/RX/GND wiring, and boot settings. Close other serial monitors before flashing. Only proceed when the user intends to replace the firmware.</p></div>
+      <div class="eyebrow">Step 05</div><h2>Flash and monitor</h2>
+      <div class="notice danger"><strong>05 · Flashing changes the board</strong><p>Verify the port, firmware image, wiring and board boot settings. Close other serial monitors first.</p></div>
       <ol>
-        <li>Use <code>prog_list_serial_ports</code> and identify the board's adapter. Verify the device path yourself, for example <code>/dev/ttyUSB0</code>.</li>
-        <li>Run <code>prog_verify_image</code> for the intended build. For UART update, use a normal internal-Flash image; the XIP profile is not programmed through this ROMCODE UART update.</li>
-        <li>Set logical boot mode <code>100</code> using the board's schematic or manual. Boot-mode codes describe SoC values, not universal switch positions.</li>
-        <li>Ask the agent to call <code>prog_flash_uart</code> with the explicit port and project, then press RESET when instructed. The default reset wait is 60 seconds.</li>
-        <li>After a successful transfer, return the board to logical boot mode <code>000</code> for later resets, as instructed by the board manual.</li>
-        <li>Use <code>analysis_capture_uart</code> with the correct application baud rate; reset during capture if needed. Some examples accept <code>send="r"</code>, but only send it when the application expects it.</li>
+        <li>Restart the MCP server with <code>--allow-hardware</code>; flashing also requires write access.</li>
+        <li>List ports and verify the normal-profile image with your AI client.</li>
+        <li>Set logical boot mode <code>100</code> using your board manual.</li>
+        <li>Flash the selected port and press RESET when prompted.</li>
+        <li>After success, return to boot mode <code>000</code>; capture UART at the correct baud rate.</li>
       </ol>
-      <pre><code>List serial ports. Verify the normal-profile image for
-/home/YOUR_USER/neon-projects/SensorDemo. Before flashing, tell me the
-chosen port, required boot mode, and when I need to press RESET.</code></pre>
-      <div class="notice danger"><strong>10 · Serial capture can transmit data</strong><p><code>analysis_capture_uart</code> can write the optional <code>send</code> string to the device, and reading some hardware registers can change state. Do not assume a client's read-only tool label means that a hardware operation has no side effects.</p></div>
-      <figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/05-log.png"><img src="images/05-log.gif" alt="Animated terminal analysis of a supplied two-line example log"></picture><figcaption>Figure 7. Analysis of a supplied example string, not a capture from a physical board. <a href="images/05-log.png">View still image</a>; its sample text differs slightly from the animation.</figcaption></figure>
-      <div class="notice danger"><strong>11 · Inspect logs even when the verdict says pass</strong><p>In the reviewed version, a prior <code>[PASS]</code> can make the overall verdict say <code>pass</code> even when another line contains a HardFault or other suspicious text. Always inspect the complete log, problem lines, and suspicious lines.</p></div>
+      <pre data-lang="prompt"><code>List serial ports, verify the HelloNeon image, and explain the steps before flashing.</code></pre>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Animated terminal · Analyze a log</span><button class="replay" type="button" data-image="demo-log">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/05-log.png"><img id="demo-log" src="images/05-log.gif" alt="Terminal animation analyzing an example log" loading="lazy"></picture></div><figcaption>Example input, not a board capture. <a href="images/05-log.png">Still image</a>.</figcaption></figure>
+      <div class="notice danger"><strong>06 · Read the full log</strong><p>In this version, an earlier <code>[PASS]</code> can hide a later HardFault in the summary verdict. Check the complete log and suspicious lines.</p></div>
     </section>
 
     <section id="debug">
-      <div class="eyebrow">Chapter 06</div><h2>Debug and analyze crashes</h2>
-      <p>Debugging requires <code>--allow-hardware</code>, an Arm-capable GDB, and either a running GDB server or a board-verified OpenOCD configuration. The SDK's GT32U2086 OpenOCD configuration is a placeholder. Build with symbols and use the ELF that matches the firmware on the board.</p>
-      <div class="notice danger"><strong>12 · Debug operations affect a live target</strong><p>Attaching halts the target; stepping, reset, memory writes, and peripheral reads can change execution or hardware state. Understand the effect on the connected system before starting. Do not use an unverified OpenOCD configuration on a production device.</p></div>
-      <p>Example request for a GDB server already running locally:</p>
-      <pre><code>Connect to the GDB server at localhost:3333 using the ELF for
-/home/YOUR_USER/neon-projects/SensorDemo. Set a hardware breakpoint
-at main, continue to it, then show registers and a backtrace.</code></pre>
-      <p>Typical tools: <code>debug_connect</code>, <code>debug_breakpoint</code>, <code>debug_control</code>, <code>debug_read_registers</code>, <code>debug_backtrace</code>, and <code>debug_disconnect</code>. Provide a verified config instead of a server address when the MCP should start OpenOCD. The server has one debug manager per process.</p>
-      <h3>Decode a fault log</h3>
-      <p>Pass the eight stacked words in order: <code>r0, r1, r2, r3, r12, lr, pc, xpsr</code>. Supply the handler's <code>exc_return</code> and matching ELF when available. Alternatively, use <code>from_debug_session=true</code> on a halted debug session. Ask the agent to resolve PC/LR and explain the evidence behind each suspected cause.</p>
-      <pre><code>Decode this HardFault stack frame with analysis_decode_exception:
-[paste eight real words here]. Use the matching project ELF and explain
-which findings are confirmed and which are only possible causes.</code></pre>
-      <p>Use <code>analysis_resolve_address</code> and <code>analysis_elf_summary</code> for address and size investigation. Source locations require usable debug information in the matching ELF.</p>
+      <div class="eyebrow">Step 06</div><h2>Debug</h2>
+      <p>Install Arm-capable GDB, start a verified GDB server, and enable <code>--allow-hardware</code>.</p>
+      <pre data-lang="bash"><code>sudo apt install -y gdb-multiarch</code></pre>
+      <pre data-lang="prompt"><code>Connect to localhost:3333 using the HelloNeon ELF. Break at main, continue, then show the registers and backtrace.</code></pre>
+      <div class="notice danger"><strong>07 · Live hardware</strong><p>Attaching halts the target; stepping, memory writes and some peripheral reads change its state. The SDK's GT32U2086 OpenOCD configuration is a placeholder.</p></div>
+      <h3>HardFault</h3>
+      <pre data-lang="prompt"><code>Decode this HardFault stack frame using the matching ELF: [paste r0, r1, r2, r3, r12, lr, pc, xpsr].</code></pre>
     </section>
 
     <section id="troubleshoot">
-      <div class="eyebrow">Chapter 07</div><h2>Troubleshooting</h2>
-      <div class="scroll"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
-        <tr><td>Client cannot start server</td><td>Use an absolute executable path, verify it with <code>--version</code>, and check the client MCP logs. Confirm the SDK path points to the checkout.</td></tr>
-        <tr><td>SDK or project not found</td><td>Check <code>--sdk</code>, <code>--workspace</code>, and the explicit project path. A project needs <code>CMakeLists.txt</code>; builds also need <code>CMakePresets.json</code>.</td></tr>
-        <tr><td>Environment not ready</td><td>Run <code>dev_check_environment</code>; fix required checks, especially Arm GCC with newlib, CMake ≥ 3.25, Ninja, and the SDK Python modules.</td></tr>
-        <tr><td>Hardware permission denied</td><td>Restart the server with <code>--allow-hardware</code>. For flashing, write permission is also needed.</td></tr>
-        <tr><td>Serial port unavailable</td><td>Check USB adapter, device path, wiring, Linux permissions, and close other monitors. Confirm boot mode and RESET timing with the board manual.</td></tr>
-        <tr><td>Debug attach fails</td><td>Check GDB availability, probe, server address, and verified configuration. If an OpenOCD start succeeds but GDB startup fails, restart the MCP server and check for a leftover OpenOCD process holding the probe.</td></tr>
-        <tr><td>Knowledge pack not verified</td><td>Check SDK version and local modifications. The server can fall back to parsing the checkout; inspect the returned status and source citations.</td></tr>
-      </tbody></table></div>
-      <p>To review a log without a board, give its text to <code>analysis_analyze_log</code>; read the full result and apply notice 11. To find available tools, ask the agent to call <code>neon_list_modules</code>.</p>
-    </section>
-
-    <section id="reference">
-      <div class="eyebrow">Chapter 08</div><h2>Quick reference</h2>
-      <div class="scroll"><table><thead><tr><th>Task</th><th>Tool examples</th></tr></thead><tbody>
-        <tr><td>Session and permissions</td><td><code>session_get_context</code>, <code>session_set_context</code>, <code>neon_list_modules</code></td></tr>
-        <tr><td>Chip and SDK</td><td><code>knowledge_get_device</code>, <code>knowledge_search</code>, <code>sdk_search_api</code>, <code>sdk_find_examples</code>, <code>sdk_resolve_dependencies</code></td></tr>
-        <tr><td>Develop</td><td><code>dev_check_environment</code>, <code>dev_create_project</code>, <code>dev_get_config</code>, <code>dev_set_config</code>, <code>dev_configure</code>, <code>dev_build</code></td></tr>
-        <tr><td>Image and serial</td><td><code>prog_inspect_image</code>, <code>prog_verify_image</code>, <code>prog_list_boot_modes</code>, <code>prog_list_serial_ports</code>, <code>prog_flash_uart</code>, <code>analysis_capture_uart</code></td></tr>
-        <tr><td>Debug and analysis</td><td><code>debug_connect</code>, <code>debug_control</code>, <code>debug_read_memory</code>, <code>debug_read_peripheral</code>, <code>analysis_decode_exception</code>, <code>analysis_resolve_address</code></td></tr>
-      </tbody></table></div>
-      <h3>Local HTTP mode</h3>
-      <pre><code>"$HOME/neon-work/cdc_mcp/.venv/bin/neon-mcp" \
-  --sdk "$HOME/neon-work/neon_mdf" --workspace "$HOME/neon-projects" \
-  --read-only --transport streamable-http --host 127.0.0.1 --port 8000</code></pre>
-      <p>The MCP endpoint is <code>http://127.0.0.1:8000/mcp</code>. The install page is at <code>http://127.0.0.1:8000/</code>.</p>
-      <div class="notice danger"><strong>13 · HTTP has no authentication</strong><p>Keep the default loopback binding for local use. Exposing the server to other hosts allows reachable clients to access the tools and server permissions. Use only a trusted network with appropriate protection and account for the shared state in notice 08.</p></div>
-      <p>Useful environment variables include <code>NEON_MCP_SDK_PATH</code>, <code>NEON_MCP_WORKSPACE</code>, <code>NEON_MCP_SDK_PYTHON</code>, <code>NEON_MCP_READ_ONLY=1</code>, and <code>NEON_MCP_ALLOW_HARDWARE=1</code>. See the <a href="https://github.com/QuocBuu/cdc_mcp">NEON MCP repository</a> and <a href="https://github.com/ftel-cdc/neon_mdf">NEON-MDF repository</a> for current details.</p>
-      <p class="footer">NEON MCP User Guide · Standalone HTML and local images · Open this file in a browser or publish the folder as a static site.</p>
+      <div class="eyebrow">Reference</div><h2>Troubleshooting</h2>
+      <p><strong>Server not found?</strong> Check the absolute executable and SDK paths in your client configuration.</p>
+      <p><strong>Build tools missing?</strong> Run <code>dev_check_environment</code>; check the server's PATH.</p>
+      <p><strong>Hardware access denied?</strong> Restart with <code>--allow-hardware</code>.</p>
+      <p><strong>Serial or debug connection fails?</strong> Check the port, permissions, wiring, boot mode and verified probe configuration.</p>
+      <div class="notice danger"><strong>08 · HTTP mode</strong><p>The HTTP endpoint has no authentication and shares session state. Keep it on localhost and use separate processes for separate clients.</p></div>
+      <p class="footer">NEON MCP 0.3.0 · NEON-MDF 1.0.0 · <a href="https://github.com/QuocBuu/mcp_user_guide">Guide source</a></p>
     </section>
   </main>
 </div>
 <script>
-  const filter = document.querySelector('.nav-filter');
-  filter.addEventListener('input', () => {
-    const query = filter.value.trim().toLowerCase();
-    document.querySelectorAll('nav a').forEach(link => {
-      link.hidden = !link.textContent.toLowerCase().includes(query);
+  const copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"></path></svg>';
+  const labels = {bash: 'Terminal · Bash', json: 'Configuration · JSON', prompt: 'Ask your AI'};
+
+  function colorShell(code, text) {
+    const pattern = /(#.*$|"(?:\\.|[^"\\])*"|'[^']*'|\$[A-Za-z_][A-Za-z0-9_]*|--?[A-Za-z][\w-]*|^[ \t]*[A-Za-z0-9_./-]+)/gm;
+    let last = 0, match;
+    code.textContent = '';
+    while ((match = pattern.exec(text))) {
+      code.append(document.createTextNode(text.slice(last, match.index)));
+      const part = document.createElement('span');
+      const value = match[0];
+      part.className = value.startsWith('#') ? 'tok-comment' : /^["']/.test(value) ? 'tok-string' : value.startsWith('$') ? 'tok-var' : value.startsWith('-') ? 'tok-flag' : 'tok-command';
+      part.textContent = value;
+      code.append(part);
+      last = match.index + value.length;
+    }
+    code.append(document.createTextNode(text.slice(last)));
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const input = document.createElement('textarea');
+    input.value = text;
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.append(input);
+    input.select();
+    const copied = document.execCommand('copy');
+    input.remove();
+    if (!copied) throw new Error('Copy unavailable');
+  }
+
+  document.querySelectorAll('pre[data-lang]').forEach(pre => {
+    const code = pre.querySelector('code');
+    const text = code.textContent;
+    if (pre.dataset.lang === 'bash') colorShell(code, text);
+    const label = document.createElement('span');
+    label.className = 'code-label';
+    label.textContent = labels[pre.dataset.lang] || pre.dataset.lang;
+    const button = document.createElement('button');
+    button.className = 'copy';
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Copy ' + label.textContent);
+    button.innerHTML = copyIcon + '<span>Copy</span>';
+    button.addEventListener('click', async () => {
+      const status = button.querySelector('span');
+      try { await copyText(text); status.textContent = 'Copied!'; }
+      catch (_) { status.textContent = 'Select to copy'; }
+      setTimeout(() => { status.textContent = 'Copy'; }, 2200);
+    });
+    pre.prepend(label, button);
+  });
+
+  document.querySelectorAll('.replay').forEach(button => {
+    button.addEventListener('click', () => {
+      const img = document.getElementById(button.dataset.image);
+      const source = img.parentElement.querySelector('source');
+      if (source) source.remove();
+      img.src = img.getAttribute('src').split('?')[0] + '?replay=' + Date.now();
     });
   });
 </script>
