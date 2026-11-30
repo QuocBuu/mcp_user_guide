@@ -1,0 +1,148 @@
+{
+  "method": "One sequential run per mode; same prompt, model, SDK and clone target; elapsed wall time includes Codex startup and clone. Cached input is a subset of input.",
+  "runs": [
+    {
+      "mode": "without-mcp",
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "low",
+      "started_utc": "2026-11-30T10:22:58.953749+00:00",
+      "elapsed_s": 32.5,
+      "usage": {
+        "input_tokens": 118544,
+        "cached_input_tokens": 98688,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1101,
+        "reasoning_output_tokens": 0
+      },
+      "total_tokens": 119645,
+      "sdk_revision": "8c9c04358994152e41494b228b1522f29442cb69",
+      "mcp_revision": "923663b0fbb43b26af3c7a3e88ecb29ed3b08696",
+      "mcp_modified": true,
+      "mcp_diff_sha256": "09438d942bf14180a5f918636fcdddb8ee61e3a346f6d5dc3c2f6830cbea49cb",
+      "clone_url": "https://github.com/ftel-cdc/neon_mdf.git",
+      "returncode": 0,
+      "ok": true,
+      "validation": {
+        "clone_at_sdk_revision": true,
+        "project_files_present": true,
+        "template_placeholders_replaced": true,
+        "preset_paths_resolve": true,
+        "cpu_and_boot_in_answer": true,
+        "expected_mcp_usage": true
+      },
+      "events": [
+        {
+          "at_s": 8.09,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"ls -la $SDK && rg -n -i 'GT32U2086|boot mode|bare.metal' $SDK --glob '\"'!*.svd'\"' --glob '\"'!*.map'\"' | head -100\""
+        },
+        {
+          "at_s": 8.17,
+          "kind": "command",
+          "detail": "/bin/bash -lc 'git clone --depth 1 --branch v1.0.0 https://github.com/ftel-cdc/neon_mdf.git sdk-clone'"
+        },
+        {
+          "at_s": 14.49,
+          "kind": "command",
+          "detail": "/bin/bash -lc 'cat $SDK/guide/GT32U2086BootModes.md | head -45'"
+        },
+        {
+          "at_s": 14.5,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"find $SDK -iname '*template*' -o -iname '*baremetal*' -o -iname '*bare_metal*'\""
+        },
+        {
+          "at_s": 14.51,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"ls -la && rg -n 'template|NEON_MDF_PATH|NEON_MDF_ROOT' $SDK/guide $SDK/vscode-extension | head -100\""
+        },
+        {
+          "at_s": 20.03,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"sed -n '145,175p' $SDK/vscode-extension/src/commands/createApp.ts\""
+        },
+        {
+          "at_s": 20.03,
+          "kind": "command",
+          "detail": "/bin/bash -lc 'cat $SDK/guide/FirstApp.md | head -70'"
+        },
+        {
+          "at_s": 20.03,
+          "kind": "command",
+          "detail": "/bin/bash -lc 'ls -la projects && git -C sdk-clone rev-parse HEAD && git -C sdk-clone rev-parse --is-shallow-repository'"
+        },
+        {
+          "at_s": 20.03,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"find $SDK/neon-mdf/tools/templates -type f -print -exec cat {} \\\\;\""
+        },
+        {
+          "at_s": 26.95,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport os, shutil, json\nsdk = Path('$SDK/neon-mdf')\ndest = Path('projects/HelloBench').resolve()\nshutil.copytree(sdk / 'tools/templates', dest)\nrelative = os.path.relpath(sdk, dest)\nfor path in dest.rglob('*'):\n    if path.is_file():\n        content = path.read_text(encoding='utf-8').replace('__APP_NAME__', 'HelloBench').replace('__NEON_MDF_RELATIVE_PATH__', relative)\n        path.write_text(content, encoding='utf-8')\nassert (dest / relative / 'tools/cmake/project.cmake').is_file()\nassert (dest / json.loads((dest / 'CMakePresets.json').read_text())['include'][0]).is_file()\nassert not any('__APP_NAME__' in p.read_text() or '__NEON_MDF_RELATIVE_PATH__' in p.read_text() for p in dest.rglob('*') if p.is_file())\nprint('Created', dest)\nprint('SDK path:', relative)\nprint('Template paths and substitutions verified')\nPY\""
+        }
+      ],
+      "final": "- Cloned tag `v1.0.0` into [sdk-clone](./sdk-clone) with depth 1, at commit `8c9c04358994152e41494b228b1522f29442cb69`.\n- The GT32U2086 has an **Arm Cortex-M0** core. Logical boot mode `100` selects USART update: ROMCODE receives an image over UART for internal Flash. The logical value does not specify a particular board’s jumper or switch positions.\n- Created [HelloBench](./projects/HelloBench) from the existing SDK’s bare-metal template and verified its SDK paths.\n\nNEON MCP was unavailable. No build, flash, hardware access, or modification of the existing SDK was performed.",
+      "failure": null
+    },
+    {
+      "mode": "with-mcp",
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "low",
+      "started_utc": "2026-11-30T10:23:36.200111+00:00",
+      "elapsed_s": 23.3,
+      "usage": {
+        "input_tokens": 98080,
+        "cached_input_tokens": 76032,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 688,
+        "reasoning_output_tokens": 0
+      },
+      "total_tokens": 98768,
+      "sdk_revision": "8c9c04358994152e41494b228b1522f29442cb69",
+      "mcp_revision": "923663b0fbb43b26af3c7a3e88ecb29ed3b08696",
+      "mcp_modified": true,
+      "mcp_diff_sha256": "09438d942bf14180a5f918636fcdddb8ee61e3a346f6d5dc3c2f6830cbea49cb",
+      "clone_url": "https://github.com/ftel-cdc/neon_mdf.git",
+      "returncode": 0,
+      "ok": true,
+      "validation": {
+        "clone_at_sdk_revision": true,
+        "project_files_present": true,
+        "template_placeholders_replaced": true,
+        "preset_paths_resolve": true,
+        "cpu_and_boot_in_answer": true,
+        "expected_mcp_usage": true
+      },
+      "events": [
+        {
+          "at_s": 7.06,
+          "kind": "command",
+          "detail": "/bin/bash -lc 'ls -la $SDK && ls -la'"
+        },
+        {
+          "at_s": 7.17,
+          "kind": "command",
+          "detail": "/bin/bash -lc 'git clone --depth 1 --branch v1.0.0 https://github.com/ftel-cdc/neon_mdf.git sdk-clone'"
+        },
+        {
+          "at_s": 11.1,
+          "kind": "mcp",
+          "detail": "neon.knowledge_get_device"
+        },
+        {
+          "at_s": 11.11,
+          "kind": "mcp",
+          "detail": "neon.dev_create_project"
+        },
+        {
+          "at_s": 16.45,
+          "kind": "command",
+          "detail": "/bin/bash -lc \"git -C sdk-clone describe --tags --exact-match && git -C sdk-clone rev-parse --is-shallow-repository && rg -n 'NEON|neon.mdf|sdk' projects/HelloBench/CMakeLists.txt projects/HelloBench/CMakePresets.json projects/HelloBench/.vscode/settings.json && rg -n -i 'cortex-m0|100|usart update' $SDK/neon-mdf/mcu-description/devices/GT32U2086.yaml $SDK/guide\""
+        }
+      ],
+      "final": "- Cloned tag `v1.0.0` into [sdk-clone]($BENCH_WORKSPACE/sdk-clone); verified it is a shallow clone.\n- The GT32U2086 uses a Cortex-M0 core, up to 60 MHz. Logical boot mode `100` is USART update: the PC sends an image over UART, and ROMCODE writes it to internal Flash and runs it. See the [device description]($SDK/neon-mdf/mcu-description/devices/GT32U2086.yaml:24) and [boot-mode guide]($SDK/guide/GT32U2086BootModes.md:17).\n- Created [HelloBench]($BENCH_WORKSPACE/projects/HelloBench) from the bare-metal template, with paths configured to the existing SDK.\n\nNo build, flash, or hardware access was performed.",
+      "failure": null
+    }
+  ]
+}

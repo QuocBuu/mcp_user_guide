@@ -47,11 +47,18 @@
     .live::before { content: "●"; color: #16a36a; margin-right: 6px; }
     .demo img { display: block; width: 100%; height: auto; }
     .replay { border: 1px solid #a7bac5; border-radius: 4px; background: white; color: #31566d; padding: 4px 8px; font: inherit; cursor: pointer; }
+    .demo-actions { display: flex; gap: 8px; align-items: center; }
+    .demo-actions a { color: #245b7d; text-decoration: none; }
     figcaption { margin-top: 8px; color: #62727d; font-size: .84rem; }
     .notice { border: 2px solid; padding: 12px 16px; margin: 20px 0; border-radius: 5px; }
     .notice strong { display: block; } .notice p { margin: 4px 0 0; }
     .warning { border-color: #ce9008; background: #fff9e8; color: #614500; }
     .danger { border-color: #c93943; background: #fff1f2; color: #7b2029; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; }
+    th { background: #eef3f6; }
+    .method { font-size: .88rem; color: #5f6f79; }
     details { margin: 14px 0; border: 1px solid var(--line); padding: 10px 14px; background: white; }
     summary { cursor: pointer; font-weight: 700; color: #2b5872; }
     ol { padding-left: 24px; } li { margin: 6px 0; }
@@ -70,6 +77,7 @@
     <a href="#install">1. Installation</a>
     <a href="#connect">2. Connect your AI client</a>
     <a href="#getting-started">3. Your first project</a>
+    <a href="#benchmark">Codex comparison</a>
     <div class="nav-group">Use NEON MCP</div>
     <a href="#research">4. Search the SDK</a>
     <a href="#flash">5. Flash and monitor</a>
@@ -83,7 +91,7 @@
       <div class="eyebrow">Ubuntu 22.04 · GT32U2086</div>
       <h1>NEON MCP User Guide</h1>
       <p class="intro">Install NEON MCP, create a project, and build your first firmware.</p>
-      <div class="quick-links"><a href="#install">Start installation →</a><a href="#getting-started">Create a project →</a><a href="#debug">Debug →</a></div>
+      <div class="quick-links"><a href="#install">Start installation →</a><a href="#getting-started">Create a project →</a><a href="#benchmark">Compare with Codex →</a></div>
       <figure>
         <div class="demo"><div class="demo-head"><span class="live">Real Ubuntu terminal · Clone the SDK</span><button class="replay" type="button" data-image="demo-preview">↻ Replay GIF</button></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/10-clone-sdk.png"><img id="demo-preview" src="images/10-clone-sdk.gif" alt="Real terminal animation cloning the NEON-MDF SDK"></picture></div>
         <figcaption>Real command and output in a temporary folder. <a href="images/10-clone-sdk.png">View still image</a>.</figcaption>
@@ -179,6 +187,22 @@
       <h3><span class="step">4</span>Verify the image</h3>
       <pre data-lang="prompt"><code>Verify the boot image and summarize the ELF for /home/YOUR_USER/neon-projects/HelloNeon.</code></pre>
       <div class="notice warning"><strong>04 · Build result</strong><p>A successful build does not prove the firmware works on hardware.</p></div>
+    </section>
+
+    <section id="benchmark">
+      <div class="eyebrow">Real Codex test · November 30, 2026</div><h2>With MCP vs without MCP</h2>
+      <p>Same Codex model and task: clone the SDK, look up the GT32U2086, then create a bare-metal project.</p>
+      <figure><div class="demo"><div class="demo-head"><span class="live">Two actual Codex runs · Side by side</span><span class="demo-actions"><a href="images/13-codex-comparison.gif" target="_blank" rel="noopener">Open large ↗</a><button class="replay" type="button" data-image="demo-benchmark">↻ Replay GIF</button></span></div><picture><source media="(prefers-reduced-motion: reduce)" srcset="images/13-codex-comparison.png"><img id="demo-benchmark" src="images/13-codex-comparison.gif" alt="Side-by-side recording of Codex runs without and with NEON MCP" loading="lazy"></picture></div><figcaption>Runs were sequential; their terminal captures are replayed together at approximately 8× speed. <a href="images/13-codex-comparison.gif">Open full-size GIF</a> · <a href="images/13-codex-comparison.png">Still image</a>.</figcaption></figure>
+      <div class="table-wrap"><table><thead><tr><th>Measured run</th><th>Without MCP</th><th>With MCP</th></tr></thead><tbody>
+        <tr><td>Elapsed time</td><td>32.50 s</td><td>23.30 s</td></tr>
+        <tr><td>Input tokens</td><td>118,544</td><td>98,080</td></tr>
+        <tr><td>Cached input tokens</td><td>98,688</td><td>76,032</td></tr>
+        <tr><td>Output tokens</td><td>1,101</td><td>688</td></tr>
+        <tr><td><strong>Total tokens</strong></td><td><strong>119,645</strong></td><td><strong>98,768</strong></td></tr>
+      </tbody></table></div>
+      <p>In this run, MCP used <strong>28.3% less time</strong> and <strong>17.4% fewer total tokens</strong>. Both runs passed the same clone, project-file and SDK-path checks.</p>
+      <div class="notice warning"><strong>09 · How to read this result</strong><p>This is one example, not a general speed guarantee. Time includes Codex startup and network clone; cached input is already part of input tokens and token counts are not the same as cost. The runs used <code>gpt-6.1-terra</code>, low reasoning, and SDK v1.0.0. MCP was a local modified development checkout, not the published release.</p></div>
+      <p class="method">The terminal displays shortened event summaries from real runs. A previous pair was also recorded; <a href="benchmarks/codex-comparison.json">view this run's data</a> or <a href="benchmarks/codex-first-trial.json">the previous pair</a>. No board was used and no firmware was built.</p>
     </section>
 
     <section id="research">
